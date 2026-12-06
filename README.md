@@ -27,6 +27,7 @@ Needs Node 22.12+ and pnpm.
 | update the CV                      | replace `public/cv.pdf`                                     |
 | edit education / hardware / skills | `src/content/experience.ts`                                 |
 | edit or add a project              | `src/content/projects/*.md` (see below)                     |
+| change Dan's page (install, update) | `src/pages/dan.astro`; a card links to a page with `page: /dan` |
 
 ### Adding a project
 
@@ -40,10 +41,18 @@ A short looping clip instead of the cover image: put `name.mp4`, `name.webm` and
 `name-poster.jpg` in `public/media/` and set `clip: name`. See `scripts/media.sh`
 for the ffmpeg settings.
 
+### Dan's install line
+
+`https://danielsohel.com/dan/install.sh` is `public/dan/install.sh`: a copy of `tools/release/site-install.sh`
+from the [dan](https://github.com/SohelDaniel/dan) repository. It fetches the installer of Dan's newest GitHub
+release and runs it, so a new version of Dan needs no change here. Copy the file again only if it changes there.
+
 ### Refreshing screenshots
 
 `pnpm media` re-copies the screenshots from `~/code/sarah's video player` and
 `~/code/softrasterizer` and re-encodes the showcase clip from `~/Desktop/showcase-hd.mp4`.
+With a built checkout of dan (`DAN_REPO=/path/to/dan pnpm media`) it also records Dan's clip and pictures
+from that repository's example scripts.
 
 ## YouTube
 

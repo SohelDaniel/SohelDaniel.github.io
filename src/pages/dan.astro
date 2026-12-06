@@ -1,0 +1,452 @@
+---
+// Dan's own page: what it is, the one line that installs or updates it, and how it is built.
+// The line fetches public/dan/install.sh from this site, which fetches the installer of the newest release on
+// GitHub: so this page never changes when Dan does. Dan's Settings link here ("Check for updates" -> #update).
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Command from '../components/Command.astro';
+import app from '../assets/projects/dan-app.png';
+import backprop from '../assets/projects/dan-backprop.png';
+import descent from '../assets/projects/dan-descent.png';
+import energy from '../assets/projects/dan-energy.png';
+import integral from '../assets/projects/dan-integral.png';
+import histogram from '../assets/projects/dan-histogram.png';
+import saddle from '../assets/projects/dan-space-saddle.png';
+
+const repo = 'https://github.com/SohelDaniel/dan';
+const line = 'curl -fsSL https://danielsohel.com/dan/install.sh | bash';
+
+const needs = [
+	{ what: 'A Mac with an Apple chip', note: 'M1 or newer' },
+	{ what: 'macOS 13.5 or later', note: 'Ventura, Sonoma, Sequoia, Tahoe' },
+	{ what: 'A Claude plan', note: 'Pro or Max: Dan thinks with your own Claude' },
+];
+
+const does = [
+	{
+		title: 'Ask it anything',
+		text: 'Type or speak a question in your own words. The answer is a short lesson in parts: the simplest whole case first, then one idea at a time.',
+	},
+	{
+		title: 'It draws as it talks',
+		text: 'Graphs, formulas, 3D, graphs of boxes and arrows, arrays being sorted. Each thing lands on the word that names it, and a pointer goes where the voice is.',
+	},
+	{
+		title: 'Stop it at any sentence',
+		text: 'A lesson is not a video. Pause, step back a sentence, ask for another explanation of the step you lost, or click a thing in the picture and ask about it.',
+	},
+];
+
+const built = [
+	{
+		title: 'A language',
+		text: 'Claude never gives a pixel. It writes Dan, a small declarative markup: mark, link, morph, focus, Say. What to show is the model’s; layout, timing, colour, scales and the camera are the engine’s.',
+	},
+	{
+		title: 'An engine',
+		text: 'C++20 on raylib. A layered graph layout, a map-style label placer, an exact overlap checker, one CPU projection for 3D, LaTeX through MathJax, and streaming speech whose word times fire each line on its word.',
+	},
+	{
+		title: 'A tutor',
+		text: 'A Node server runs Claude Code, sends the stage one sentence at a time while the answer is still being written, checks every scene, and feeds what the checker found back into the next turn.',
+	},
+];
+
+const stats = [
+	{ value: '0', label: 'pixels written by the AI' },
+	{ value: '6', label: 'axioms enforced in code' },
+	{ value: '19k', label: 'lines of C++' },
+	{ value: '167', label: 'engine test cases' },
+];
+
+const gallery = [
+	{ src: backprop, alt: 'Backpropagation drawn as a graph: gradients flow back along the edges', caption: 'graphs, laid out by their links' },
+	{ src: descent, alt: 'Gradient descent zig-zagging across the contours of a valley', caption: 'fields and contours' },
+	{ src: energy, alt: 'The kinetic energy formula typeset above two bars for mass and speed', caption: 'LaTeX, bound to the data' },
+	{ src: integral, alt: 'An integral as the area accumulating under a curve', caption: 'area under a curve' },
+	{ src: histogram, alt: 'The sums of three dice piling up, one dot for each throw', caption: 'one dot a sample' },
+	{ src: saddle, alt: 'A saddle surface in 3D with the gradient drawn at a point', caption: '3D, the camera in words' },
+];
+---
+
+<Base
+	title="Dan · a visual AI tutor for your Mac"
+	description="Dan is a visual AI tutor for the Mac: ask a question, and it answers out loud while drawing what it is saying. One line installs or updates it."
+>
+	<main class="mx-auto max-w-3xl px-6 py-12 md:py-20">
+		<nav class="flex items-center justify-between font-mono text-sm">
+			<a href="/" class="text-accent hover:underline">← danielsohel.com</a>
+			<a href={repo} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 text-dim transition-colors hover:text-accent">
+				<Icon name="github" class="size-4" /> SohelDaniel/dan
+			</a>
+		</nav>
+
+		<!-- what it is -->
+		<header class="mt-14">
+			<p class="eyebrow text-accent!">Dan · for macOS</p>
+			<h1 class="mt-4 text-4xl font-bold tracking-tight text-fg sm:text-5xl">A tutor that draws what it is saying.</h1>
+			<p class="mt-5 max-w-2xl text-lg">
+				Ask Dan something you want to understand. It answers out loud and builds the picture on a stage as it speaks,
+				in the spirit of a 3Blue1Brown video, except that this one is made for your question and you can stop it at
+				any sentence.
+			</p>
+			<div class="mt-8 flex flex-wrap items-center gap-3">
+				<a href="#install" class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition hover:brightness-110">
+					Install on a Mac
+				</a>
+				<a href="#update" class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-accent/60">
+					Update
+				</a>
+				<a href={repo} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 px-2 py-2.5 text-sm font-medium text-fg transition-colors hover:text-accent">
+					<Icon name="github" class="size-4" /> Source code
+				</a>
+			</div>
+		</header>
+
+		<figure class="mt-12">
+			<Image
+				src={app}
+				alt="Dan's window: a question, a stage with a curve, a secant line through two points and the slope formula above it, the sentence being spoken underneath, and a player bar with the lesson's parts"
+				widths={[640, 960, 1440, 2400]}
+				sizes="(min-width: 768px) 720px, 100vw"
+				loading="eager"
+				class="w-full rounded-xl border border-line"
+			/>
+			<figcaption class="mt-3 font-mono text-xs text-dim">The first part of a lesson on the derivative. The voice is on "rise over run".</figcaption>
+		</figure>
+
+		<ul class="mt-12 grid gap-8 sm:grid-cols-3">
+			{
+				does.map((d) => (
+					<li>
+						<h2 class="text-base font-semibold text-fg">{d.title}</h2>
+						<p class="mt-2 text-[15px]">{d.text}</p>
+					</li>
+				))
+			}
+		</ul>
+
+		<!-- install -->
+		<section id="install" class="mt-24 scroll-mt-10">
+			<h2 class="text-2xl font-semibold tracking-tight text-fg">Install</h2>
+			<p class="mt-3">
+				Open Terminal (press <kbd>⌘ Space</kbd>, type <span class="text-fg">Terminal</span>, press <kbd>Return</kbd>), paste this
+				line and press <kbd>Return</kbd>.
+			</p>
+			<div class="mt-5">
+				<Command line={line} label="Copy the install line" />
+			</div>
+			<p class="mt-4 text-sm text-dim">
+				It downloads Dan from its <a href={`${repo}/releases/latest`} target="_blank" rel="noreferrer" class="link">GitHub release</a>,
+				checks the download against its checksum, puts Dan in your Applications folder and opens it. It never asks for your
+				password. Everything Dan runs comes inside the app, except Claude.
+			</p>
+
+			<dl class="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-3">
+				{
+					needs.map((n) => (
+						<div class="bg-bg px-4 py-3.5">
+							<dt class="text-sm font-semibold text-fg">{n.what}</dt>
+							<dd class="mt-0.5 text-xs text-dim">{n.note}</dd>
+						</div>
+					))
+				}
+			</dl>
+
+			<h3 class="mt-12 text-lg font-semibold text-fg">The first start</h3>
+			<p class="mt-2">
+				Dan shows these steps itself when it opens and ticks each one off as it is done. They are here so you know what is
+				coming.
+			</p>
+			<ol class="mt-6 space-y-8">
+				<li class="step">
+					<h4 class="font-semibold text-fg">Install Claude Code</h4>
+					<p class="mt-1 text-[15px]">
+						Dan asks Claude through <a href="https://claude.com/claude-code" target="_blank" rel="noreferrer" class="link">Claude Code</a>,
+						Anthropic's own program. In Terminal:
+					</p>
+					<div class="mt-3"><Command line="curl -fsSL https://claude.ai/install.sh | bash" label="Copy the line that installs Claude Code" /></div>
+				</li>
+				<li class="step">
+					<h4 class="font-semibold text-fg">Sign in to your Claude plan</h4>
+					<p class="mt-1 text-[15px]">Your browser opens. Sign in with the account your Pro or Max plan is on, then go back to Dan.</p>
+					<div class="mt-3"><Command line="~/.local/bin/claude auth login" label="Copy the line that signs in to Claude" /></div>
+				</li>
+				<li class="step">
+					<h4 class="font-semibold text-fg">Give it a voice <span class="ml-1 font-mono text-xs font-normal text-dim">optional</span></h4>
+					<p class="mt-1 text-[15px]">
+						Without a key Dan teaches in silence, with subtitles. The voice is Inworld's, which is free to start:{' '}
+						<a href="https://platform.inworld.ai/signup" target="_blank" rel="noreferrer" class="link">make an account</a>, open{' '}
+						<a href="https://platform.inworld.ai/api-keys" target="_blank" rel="noreferrer" class="link">API Keys</a>, choose
+						<span class="text-fg"> Create Inworld API key</span>, <span class="text-fg">Standard</span>, then
+						<span class="text-fg"> Copy key</span>, and paste it into Dan (the set-up has a field for it, and so does Settings).
+					</p>
+				</li>
+			</ol>
+		</section>
+
+		<!-- update: Dan's Settings link here -->
+		<section id="update" class="mt-24 scroll-mt-10">
+			<h2 class="text-2xl font-semibold tracking-tight text-fg">Update</h2>
+			<p class="mt-3">Paste the same line again.</p>
+			<div class="mt-5">
+				<Command line={line} label="Copy the update line" />
+			</div>
+			<ul class="facts mt-6 text-[15px]">
+				<li>If there is a newer Dan, it closes the one that is open, replaces the app and says what changed.</li>
+				<li>Your lessons, courses, settings and voice key stay exactly as they were.</li>
+				<li>If you already have the newest, it says so and changes nothing.</li>
+				<li>In Dan, <span class="text-fg">Settings → Check for updates</span> tells you whether there is something newer. Dan never checks by itself.</li>
+			</ul>
+		</section>
+
+		<!-- the small print, in plain words -->
+		<section id="good-to-know" class="mt-24 scroll-mt-10">
+			<h2 class="text-2xl font-semibold tracking-tight text-fg">Good to know</h2>
+			<dl class="mt-6 space-y-6 text-[15px]">
+				<div>
+					<dt class="font-semibold text-fg">Why a line in Terminal, and not a download button?</dt>
+					<dd class="mt-1">
+						Dan is not signed with Apple's paid developer certificate yet, and macOS blocks such an app when a browser
+						downloaded it. Installed by a line you ran yourself, it opens normally. The installer is a short script you can
+						<a href={`${repo}/blob/main/install.sh`} target="_blank" rel="noreferrer" class="link"> read on GitHub</a>.
+					</dd>
+				</div>
+				<div>
+					<dt class="font-semibold text-fg">Where your things are</dt>
+					<dd class="mt-1">
+						Lessons, courses and settings live in <code>~/Library/Application Support/Dan</code>, outside the app, which is why
+						an update cannot touch them. Videos you save go to <code>~/Movies/Dan</code>.
+					</dd>
+				</div>
+				<div>
+					<dt class="font-semibold text-fg">What leaves your Mac</dt>
+					<dd class="mt-1">
+						Your questions go to Claude, through Claude Code and your own sign-in. The sentences to be spoken go to Inworld,
+						under your own key. Nothing is sent to me, and there is no tracking of any kind.
+					</dd>
+				</div>
+				<div>
+					<dt class="font-semibold text-fg">Saving a lesson as a video</dt>
+					<dd class="mt-1">
+						That one button needs <a href="https://ffmpeg.org" target="_blank" rel="noreferrer" class="link">ffmpeg</a> on your
+						Mac (<code>brew install ffmpeg</code>). Without it the button is simply not shown.
+					</dd>
+				</div>
+				<div>
+					<dt class="font-semibold text-fg">Removing it</dt>
+					<dd class="mt-1">
+						Drag Dan from your Applications folder to the Trash. Your lessons stay in the folder above until you delete that
+						too.
+					</dd>
+				</div>
+				<div>
+					<dt class="font-semibold text-fg">Something went wrong</dt>
+					<dd class="mt-1">
+						The installer says what it could not do and changes nothing when it fails, so pasting the line again is always
+						safe. If it keeps failing, <a href={`${repo}/issues`} target="_blank" rel="noreferrer" class="link">open an issue</a> with
+						what it printed.
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<!-- for whoever wants to know how it works -->
+		<section id="how" class="mt-28 scroll-mt-10">
+			<p class="eyebrow text-accent!">Under the hood</p>
+			<h2 class="mt-3 text-2xl font-semibold tracking-tight text-fg">A language, an engine, and a tutor that writes one for the other</h2>
+			<p class="mt-3">
+				A language model is good at deciding what to show and bad at deciding where. So Dan splits the work: the model
+				writes a few declarative lines, and an engine I wrote owns every pixel.
+			</p>
+
+			<div class="mt-8 grid gap-4">
+				<div class="overflow-hidden rounded-xl border border-line bg-surface">
+					<p class="border-b border-line px-4 py-2 font-mono text-xs text-dim">derivative.dan</p>
+					<pre class="overflow-x-auto px-4 py-3 font-mono text-[12.5px] leading-[1.7] text-fg/90"><code>{`title "The derivative is a limit"
+schema axes x=[-0.5,3] y=[-1,9]
+
+mark f   path fn={x^2} label="f(x) = x²"
+mark h   label value=1 label="h"
+mark p   dot x=1 y={f(1)} label="P"
+mark q   dot x={1+h} y={f(1+h)} label="Q"
+mark sec line x1=1 y1={f(1)} x2={1+h} y2={f(1+h)} extend=1 label="secant"
+
+Say: "Now let h shrink toward zero, |shrink| and watch Q slide down to P."
+@shrink morph h.value 1 -> 0.01 4s ease=smooth`}</code></pre>
+				</div>
+				<div class="overflow-hidden rounded-xl border border-line bg-black">
+					<video class="aspect-video w-full" autoplay muted loop playsinline preload="metadata" poster="/media/dan-poster.jpg" aria-label="The engine playing that script: the secant line slides until it is the tangent" data-autoplay>
+						<source src="/media/dan.webm" type="video/webm" />
+						<source src="/media/dan.mp4" type="video/mp4" />
+					</video>
+				</div>
+			</div>
+			<p class="mt-3 font-mono text-xs text-dim">
+				Part of a script from the repository, and the engine playing it. No coordinates, no colours, no timings: the point
+				Q is defined from h, so when h shrinks, everything drawn from it moves.
+			</p>
+
+			<ul class="mt-10 grid gap-8 sm:grid-cols-3">
+				{
+					built.map((b) => (
+						<li>
+							<h3 class="text-base font-semibold text-fg">{b.title}</h3>
+							<p class="mt-2 text-[15px]">{b.text}</p>
+						</li>
+					))
+				}
+			</ul>
+
+			<dl class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+				{
+					stats.map((s) => (
+						<div class="bg-bg px-4 py-3">
+							<dt class="sr-only">{s.label}</dt>
+							<dd class="font-mono text-lg font-semibold text-fg">{s.value}</dd>
+							<dd class="text-xs text-dim">{s.label}</dd>
+						</div>
+					))
+				}
+			</dl>
+
+			<ul class="facts mt-10 text-[15px]">
+				<li>
+					<strong>Six axioms, enforced in code.</strong> Nothing is deleted, scales are fixed for a whole script by a prescan,
+					two things share a colour only when the script relates them, every change is an eased morph, focus lasts one
+					sentence, and the engine can print any scene back as markup and re-parse it to the same scene.
+				</li>
+				<li>
+					<strong>The voice drives the drawing.</strong> The speech comes back with word timestamps, so a cue fires on its
+					word, a formula read aloud is written term by term as it is said, and the pointer leaves for a thing a third of a
+					second before its name.
+				</li>
+				<li>
+					<strong>A lesson is its script, never a video.</strong> That is why it can be paused at a sentence, replayed from any
+					part, explained again from the picture as it stood, or asked about by clicking the thing itself.
+				</li>
+				<li>
+					<strong>Measured, not guessed.</strong> An evaluation harness has Claude write scenes for sets of real questions and
+					a judge score the frames, so a prompt or engine change is checked against a baseline before it stays.
+				</li>
+				<li>
+					<strong>Shipped like software.</strong> One command builds the app with everything it runs inside it, tries it in
+					an empty home folder, and publishes a release; the install line above verifies a checksum and swaps the app
+					atomically, so a failed update leaves the old one in place.
+				</li>
+			</ul>
+
+			<ul class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
+				{
+					gallery.map((g) => (
+						<li>
+							<Image
+								src={g.src}
+								alt={g.alt}
+								widths={[320, 640, 960]}
+								sizes="(min-width: 640px) 230px, 45vw"
+								class="aspect-[1280/830] w-full rounded-lg border border-line object-cover"
+							/>
+							<span class="mt-1.5 block font-mono text-[11px] leading-4 text-dim">{g.caption}</span>
+						</li>
+					))
+				}
+			</ul>
+
+			<div class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+				<a href={repo} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 text-fg transition-colors hover:text-accent">
+					<Icon name="github" class="size-4" /> Source code
+				</a>
+				<a href={`${repo}#the-language`} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 text-fg transition-colors hover:text-accent">
+					<Icon name="file" class="size-4" /> The language reference
+				</a>
+				<a href={`${repo}#the-axioms`} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 text-fg transition-colors hover:text-accent">
+					<Icon name="arrow" class="size-4" /> The axioms
+				</a>
+			</div>
+		</section>
+
+		<footer class="mt-24 border-t border-line pt-8 text-sm text-dim">
+			<p>
+				Dan is free and open source (MIT). Built by <a href="/" class="link">Sohel Danial</a>. Claude is Anthropic's and the
+				voice is Inworld's; Dan is not affiliated with either.
+			</p>
+		</footer>
+	</main>
+</Base>
+
+<script>
+	// no autoplaying clip for people who asked for less motion
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => {
+			v.removeAttribute('autoplay');
+			v.pause();
+			v.controls = true;
+		});
+	}
+</script>
+
+<style>
+	kbd {
+		font-family: var(--font-mono);
+		font-size: 0.8em;
+		color: var(--color-fg);
+		background: var(--color-surface);
+		border: 1px solid var(--color-line);
+		border-radius: 0.35rem;
+		padding: 0.1rem 0.4rem;
+		white-space: nowrap;
+	}
+	dd code {
+		font-family: var(--font-mono);
+		font-size: 0.85em;
+		color: var(--color-fg);
+		background: var(--color-surface);
+		border: 1px solid var(--color-line);
+		border-radius: 0.3rem;
+		padding: 0.05rem 0.3rem;
+	}
+	/* the first start: numbered steps down a line */
+	ol {
+		counter-reset: step;
+	}
+	.step {
+		position: relative;
+		padding-left: 2.75rem;
+		counter-increment: step;
+	}
+	.step::before {
+		content: counter(step);
+		position: absolute;
+		left: 0;
+		top: -0.1rem;
+		display: grid;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 9999px;
+		border: 1px solid var(--color-line);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--color-accent);
+	}
+	.facts {
+		display: grid;
+		gap: 0.6rem;
+	}
+	.facts li {
+		position: relative;
+		padding-left: 1.25rem;
+	}
+	.facts li::before {
+		content: '▹';
+		position: absolute;
+		left: 0;
+		color: var(--color-accent);
+	}
+	.facts strong {
+		color: var(--color-fg);
+		font-weight: 600;
+	}
+</style>

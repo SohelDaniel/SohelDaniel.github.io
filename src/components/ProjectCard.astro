@@ -104,7 +104,14 @@ const { Content } = await render(project);
 		{p.tech.map((t) => <li class="tag">{t}</li>)}
 	</ul>
 
-	<div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+	<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+		{
+			p.page && (
+				<a href={p.page} class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 font-semibold text-bg transition hover:brightness-110">
+					{p.pageLabel}
+				</a>
+			)
+		}
 		{
 			p.repo && (
 				<a href={p.repo} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 text-fg transition-colors hover:text-accent">

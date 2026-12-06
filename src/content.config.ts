@@ -14,6 +14,9 @@ const projects = defineCollection({
 			order: z.number().default(99),
 			repo: z.string().url().optional(),
 			demo: z.string().url().optional(),
+			// a page of this site about the project (e.g. '/dan'): where to install it, how it works
+			page: z.string().startsWith('/').optional(),
+			pageLabel: z.string().default('Read more'),
 			// YouTube video id of the "watch the build" video, once it exists
 			video: z.string().optional(),
 			cover: image(),

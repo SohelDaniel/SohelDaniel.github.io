@@ -1,0 +1,58 @@
+---
+// A line to paste into Terminal, with a button that copies it.
+import Icon from './Icon.astro';
+
+interface Props {
+	line: string;
+	// what a screen reader hears on the button
+	label?: string;
+}
+const { line, label = 'Copy this line' } = Astro.props;
+---
+
+<div class="flex items-stretch overflow-hidden rounded-xl border border-line bg-surface">
+	<pre class="min-w-0 flex-1 overflow-x-auto px-4 py-3.5 font-mono text-[13px] leading-6 text-fg sm:text-sm"><span class="text-dim select-none" aria-hidden="true">$ </span><code>{line}</code></pre>
+	<button
+		type="button"
+		data-copy-line={line}
+		aria-label={label}
+		class="flex shrink-0 items-center gap-2 border-l border-line px-4 font-mono text-xs text-dim transition-colors hover:bg-accent-soft hover:text-accent"
+	>
+		<span data-icon="copy"><Icon name="copy" class="size-4" /></span>
+		<span data-icon="check" class="hidden text-accent"><Icon name="check" class="size-4" /></span>
+		<span data-label>Copy</span>
+	</button>
+	<span role="status" aria-live="polite" class="sr-only" data-status></span>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLButtonElement>('[data-copy-line]').forEach((btn) => {
+		btn.addEventListener('click', async () => {
+			const box = btn.parentElement!;
+			try {
+				await navigator.clipboard.writeText(btn.dataset.copyLine!);
+			} catch {
+				// no clipboard here: select the line, so ⌘C takes it
+				const range = document.createRange();
+				range.selectNodeContents(box.querySelector('code')!);
+				getSelection()?.removeAllRanges();
+				getSelection()?.addRange(range);
+				return;
+			}
+			const label = btn.querySelector<HTMLElement>('[data-label]')!;
+			const copy = btn.querySelector<HTMLElement>('[data-icon="copy"]')!;
+			const check = btn.querySelector<HTMLElement>('[data-icon="check"]')!;
+			const status = box.querySelector<HTMLElement>('[data-status]')!;
+			label.textContent = 'Copied';
+			status.textContent = 'Copied';
+			copy.classList.add('hidden');
+			check.classList.remove('hidden');
+			setTimeout(() => {
+				label.textContent = 'Copy';
+				status.textContent = '';
+				copy.classList.remove('hidden');
+				check.classList.add('hidden');
+			}, 1800);
+		});
+	});
+</script>
