@@ -16,6 +16,9 @@ import saddle from '../assets/projects/dan-space-saddle.png';
 
 const repo = 'https://github.com/SohelDaniel/dan';
 const line = 'curl -fsSL https://danielsohel.com/dan/install.sh | bash';
+// The poll (#poll): a Google Form anybody can answer without an account. Its answers are in the form's own
+// Responses tab; nothing of it is in this repository.
+const poll = 'https://docs.google.com/forms/d/e/1FAIpQLSeem2V4o053IRgmtFiUVMSmqWkakpHCxXkpPSIgYYKw3OoNQQ/viewform';
 
 const needs = [
 	{ what: 'A Mac with an Apple chip', note: 'M1 or newer' },
@@ -102,6 +105,9 @@ const gallery = [
 					<Icon name="github" class="size-4" /> Source code
 				</a>
 			</div>
+			<p class="mt-5 text-sm text-dim">
+				On Windows, or with another AI than Claude? <a href="#poll" class="link">Say what you would use Dan on</a>.
+			</p>
 		</header>
 
 		<figure class="mt-12">
@@ -199,6 +205,24 @@ const gallery = [
 				<li>If you already have the newest, it says so and changes nothing.</li>
 				<li>In Dan, <span class="text-fg">Settings → Check for updates</span> tells you whether there is something newer. Dan never checks by itself.</li>
 			</ul>
+		</section>
+
+		<!-- the poll: who would use Dan on another computer, or with another AI -->
+		<section id="poll" class="mt-24 scroll-mt-10">
+			<h2 class="text-2xl font-semibold tracking-tight text-fg">On Windows, or with another AI?</h2>
+			<p class="mt-3">
+				Today Dan runs on a Mac and thinks with Claude. If you would use it on Windows or Linux, or with ChatGPT or Gemini,
+				say so. It is three questions and needs no account.
+			</p>
+			<div class="mt-6">
+				<a href={poll} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-accent/60">
+					Answer three questions <Icon name="arrow" class="size-4" />
+				</a>
+			</div>
+			<p class="mt-4 text-sm text-dim">
+				The questions are a Google Form. It asks for no name. Leaving an email is optional, and it is used only to tell you
+				when the version you asked for is ready.
+			</p>
 		</section>
 
 		<!-- the small print, in plain words -->
