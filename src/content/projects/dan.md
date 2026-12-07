@@ -1,6 +1,6 @@
 ---
 title: dan
-blurb: A visual AI tutor in the spirit of 3Blue1Brown, as a Mac app. You ask a question; Claude answers in a small declarative markup, and a C++20 engine draws it, animates it and narrates it with streaming text-to-speech, each thing landing on the word that names it. A lesson is a script, not a video, so you can stop at any sentence, ask for the step again, or click a thing in the picture and ask about it.
+blurb: A visual AI tutor in the spirit of 3Blue1Brown, as an app for Mac and Windows. You ask a question; Claude answers in a small declarative markup, and a C++20 engine draws it, animates it and narrates it with streaming text-to-speech, each thing landing on the word that names it. A lesson is a script, not a video, so you can stop at any sentence, ask for the step again, or click a thing in the picture and ask about it.
 year: '2026'
 order: 1
 tech: [C++20, raylib, Claude Code, Node, Inworld TTS, Layout solver, LaTeX via MathJax, WebKit, MCP]
@@ -41,4 +41,4 @@ gallery:
 - **Voice drives the drawing.** Inworld's streaming TTS returns word timestamps, so a `|cue|` word fires the next line on the word itself, a formula read aloud is written term by term, and a pointer goes to the thing a spoken name means.
 - **A lesson you can steer.** A player bar with a tick for each sentence and the parts as chapters, "Explain again" from the picture as it stood, a click on any thing to ask about it, a slider's number dragged by the thing it draws, a spoken question.
 - **Measured, not guessed.** An evaluation harness has Claude write scenes for 44 questions and a judge score the frames, so every prompt and engine change is checked against a baseline before it stays.
-- **Shipped as an app.** One command packs the engine, Node, Python and MathJax into a single app, tries it in an empty home folder and publishes a release; one line in Terminal installs or updates it, checksum verified, the old version kept until the new one is in place.
+- **Shipped as an app.** One command packs the engine, Node, Python and MathJax into a single app, tries it in an empty home folder and publishes a release; one line in Terminal installs or updates it, checksum verified, the old version kept until the new one is in place. The Windows version is the same codebase with a small piece for each system (the window, the installer, the system calls), built and tested from the Mac in a virtual machine.

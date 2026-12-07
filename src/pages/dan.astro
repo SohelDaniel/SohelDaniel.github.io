@@ -16,10 +16,18 @@ import saddle from '../assets/projects/dan-space-saddle.png';
 
 const repo = 'https://github.com/SohelDaniel/dan';
 const line = 'curl -fsSL https://danielsohel.com/dan/install.sh | bash';
+// Windows: public/dan/install.ps1, the same arrangement (a copy of tools/release/site-install.ps1 in Dan's repository).
+const winLine = 'irm https://danielsohel.com/dan/install.ps1 | iex';
+const winRemove = '& ([scriptblock]::Create((irm https://danielsohel.com/dan/install.ps1))) -Remove';
 // The poll (#poll): a Google Form anybody can answer without an account. Its answers are in the form's own
 // Responses tab; nothing of it is in this repository. hl=en: without it a browser set to Hebrew or Arabic is
 // given the form right to left, and its English questions get their question marks on the wrong side.
 const poll = 'https://docs.google.com/forms/d/e/1FAIpQLSeem2V4o053IRgmtFiUVMSmqWkakpHCxXkpPSIgYYKw3OoNQQ/viewform?hl=en';
+
+const winNeeds = [
+	{ what: 'Windows 10 or 11', note: '64-bit. An Arm PC runs it too' },
+	{ what: 'A Claude plan', note: 'Pro or Max: Dan thinks with your own Claude' },
+];
 
 const needs = [
 	{ what: 'A Mac with an Apple chip', note: 'M1 or newer' },
@@ -75,8 +83,8 @@ const gallery = [
 ---
 
 <Base
-	title="Dan · a visual AI tutor for your Mac"
-	description="Dan is a visual AI tutor for the Mac: ask a question, and it answers out loud while drawing what it is saying. One line installs or updates it."
+	title="Dan · a visual AI tutor for your Mac or PC"
+	description="Dan is a visual AI tutor for Mac and Windows: ask a question, and it answers out loud while drawing what it is saying. One line installs or updates it."
 >
 	<main class="mx-auto max-w-3xl px-6 py-12 md:py-20">
 		<nav class="flex items-center justify-between font-mono text-sm">
@@ -88,7 +96,7 @@ const gallery = [
 
 		<!-- what it is -->
 		<header class="mt-14">
-			<p class="eyebrow text-accent!">Dan · for macOS</p>
+			<p class="eyebrow text-accent!">Dan · for Mac and Windows</p>
 			<h1 class="mt-4 text-4xl font-bold tracking-tight text-fg sm:text-5xl">A tutor that draws what it is saying.</h1>
 			<p class="mt-5 max-w-2xl text-lg">
 				Ask Dan something you want to understand. It answers out loud and builds the picture on a stage as it speaks,
@@ -99,6 +107,9 @@ const gallery = [
 				<a href="#install" class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition hover:brightness-110">
 					Install on a Mac
 				</a>
+				<a href="#windows" class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition hover:brightness-110">
+					Install on Windows
+				</a>
 				<a href="#update" class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-accent/60">
 					Update
 				</a>
@@ -107,7 +118,7 @@ const gallery = [
 				</a>
 			</div>
 			<p class="mt-5 text-sm text-dim">
-				On Windows, or with another AI than Claude? <a href="#poll" class="link">Say what you would use Dan on</a>.
+				On Linux, or with another AI than Claude? <a href="#poll" class="link">Say what you would use Dan on</a>.
 			</p>
 		</header>
 
@@ -161,7 +172,40 @@ const gallery = [
 				}
 			</dl>
 
-			<h3 class="mt-12 text-lg font-semibold text-fg">The first start</h3>
+			<h3 id="windows" class="mt-14 scroll-mt-10 text-lg font-semibold text-fg">
+				On Windows <span class="ml-1 font-mono text-xs font-normal text-dim">new: a first version to try</span>
+			</h3>
+			<p class="mt-2">
+				Open PowerShell (press the <kbd>Windows</kbd> key, type <span class="text-fg">PowerShell</span>, press <kbd>Enter</kbd>),
+				paste this line and press <kbd>Enter</kbd>.
+			</p>
+			<div class="mt-5">
+				<Command line={winLine} label="Copy the install line for Windows" />
+			</div>
+			<p class="mt-4 text-sm text-dim">
+				It downloads Dan from the same GitHub release, checks the download against its checksum, puts Dan in your own
+				programs folder with an entry in the Start menu, and opens it. It never asks for an administrator. To update, paste
+				the same line again.
+			</p>
+			<dl class="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+				{
+					winNeeds.map((n) => (
+						<div class="bg-bg px-4 py-3.5">
+							<dt class="text-sm font-semibold text-fg">{n.what}</dt>
+							<dd class="mt-0.5 text-xs text-dim">{n.note}</dd>
+						</div>
+					))
+				}
+			</dl>
+			<ul class="facts mt-6 text-[15px]">
+				<li>The first start is the same three steps as below. Dan shows them with the lines for PowerShell.</li>
+				<li>Dan for Windows is not signed yet: a PC where Windows' Smart App Control is switched on will refuse to open it.</li>
+				<li>Saving a lesson as a video is not in the Windows version yet.</li>
+				<li>Your lessons, courses and settings are kept in <code>%LOCALAPPDATA%\Dan</code>, outside the app.</li>
+				<li>If something looks wrong, <a href={`${repo}/issues`} target="_blank" rel="noreferrer" class="link">open an issue</a> and say which Windows you have.</li>
+			</ul>
+
+			<h3 class="mt-14 text-lg font-semibold text-fg">The first start</h3>
 			<p class="mt-2">
 				Dan shows these steps itself when it opens and ticks each one off as it is done. They are here so you know what is
 				coming.
@@ -171,7 +215,7 @@ const gallery = [
 					<h4 class="font-semibold text-fg">Install Claude Code</h4>
 					<p class="mt-1 text-[15px]">
 						Dan asks Claude through <a href="https://claude.com/claude-code" target="_blank" rel="noreferrer" class="link">Claude Code</a>,
-						Anthropic's own program. In Terminal:
+						Anthropic's own program. In Terminal (on Windows, Dan shows the line for PowerShell):
 					</p>
 					<div class="mt-3"><Command line="curl -fsSL https://claude.ai/install.sh | bash" label="Copy the line that installs Claude Code" /></div>
 				</li>
@@ -196,7 +240,7 @@ const gallery = [
 		<!-- update: Dan's Settings link here -->
 		<section id="update" class="mt-24 scroll-mt-10">
 			<h2 class="text-2xl font-semibold tracking-tight text-fg">Update</h2>
-			<p class="mt-3">Paste the same line again.</p>
+			<p class="mt-3">Paste the same line again. On Windows that is <a href="#windows" class="link">the PowerShell line</a>.</p>
 			<div class="mt-5">
 				<Command line={line} label="Copy the update line" />
 			</div>
@@ -210,10 +254,10 @@ const gallery = [
 
 		<!-- the poll: who would use Dan on another computer, or with another AI -->
 		<section id="poll" class="mt-24 scroll-mt-10">
-			<h2 class="text-2xl font-semibold tracking-tight text-fg">On Windows, or with another AI?</h2>
+			<h2 class="text-2xl font-semibold tracking-tight text-fg">On Linux, or with another AI?</h2>
 			<p class="mt-3">
-				Today Dan runs on a Mac and thinks with Claude. If you would use it on Windows or Linux, or with ChatGPT or Gemini,
-				say so. It is three questions and needs no account.
+				Today Dan runs on a Mac and on Windows, and thinks with Claude. If you would use it on Linux, or with ChatGPT or
+				Gemini, say so. It is three questions and needs no account.
 			</p>
 			<div class="mt-6">
 				<a href={poll} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-fg transition-colors hover:border-accent/60">
@@ -238,7 +282,7 @@ const gallery = [
 					</dd>
 				</div>
 				<div>
-					<dt class="font-semibold text-fg">What leaves your Mac</dt>
+					<dt class="font-semibold text-fg">What leaves your computer</dt>
 					<dd class="mt-1">
 						Your questions go to Claude, through Claude Code and your own sign-in. The sentences to be spoken go to Inworld,
 						under your own key. Nothing is sent to me, and there is no tracking of any kind.
@@ -255,7 +299,8 @@ const gallery = [
 					<dt class="font-semibold text-fg">Removing it</dt>
 					<dd class="mt-1">
 						Drag Dan from your Applications folder to the Trash. Your lessons stay in the folder above until you delete that
-						too.
+						too. On Windows, paste this in PowerShell (your lessons stay in <code>%LOCALAPPDATA%\Dan</code>):
+						<div class="mt-3"><Command line={winRemove} label="Copy the line that removes Dan from Windows" /></div>
 					</dd>
 				</div>
 				<div>
